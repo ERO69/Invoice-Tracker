@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Tracker — Internal Invoice Tracking Portal</title>
+  <meta name="description" content="Internal Invoice tracking portal — track where every invoice is in the TSH → CNF → Manager workflow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== APP ROOT ===== -->
+  <div id="app">
+
+    <!-- LOGIN SCREEN -->
+    <div id="screen-login" class="screen active">
+      <div class="login-bg">
+        <div class="login-glow login-glow-1"></div>
+        <div class="login-glow login-glow-2"></div>
+      </div>
+      <div class="login-container">
+        <div class="login-brand">
+          <div class="brand-icon">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#grad)"/>
+              <defs><linearGradient id="grad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>
+              <path d="M9 8h14M9 13h10M9 18h12M9 23h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="21" r="5" fill="#10B981" stroke="#fff" stroke-width="1.5"/>
+              <path d="M22 21l1.5 1.5L26 19" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="brand-title">Invoice Tracker</h1>
+          <p class="brand-subtitle">Internal Invoice Management Portal</p>
+        </div>
+        <div class="login-card">
+          <h2>Sign In</h2>
+          <p class="login-hint">Use your assigned PIN to access your dashboard</p>
+          <div class="form-group">
+            <label for="login-name">Your Name</label>
+            <input type="text" id="login-name" placeholder="Enter your name" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="login-pin">PIN</label>
+            <input type="password" id="login-pin" placeholder="Enter your PIN" maxlength="6" autocomplete="off" />
+          </div>
+          <div id="login-error" class="error-msg hidden">Invalid name or PIN. Please try again.</div>
+          <button id="btn-login" class="btn btn-primary btn-full">Sign In →</button>
+          <p class="login-footer-note">Admin? <a href="#" id="link-setup">Manage Users &amp; Settings</a></p>
+        </div>
+
+        <!-- Quick credentials hint -->
+        <div class="login-credentials-hint">
+          <p>Demo logins — Manager: <strong>Priya Sharma / 1234</strong> · TSH: <strong>Rahul Mehta / 2222</strong> · CNF: <strong>CNF Team / 3333</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN SETUP SCREEN -->
+    <div id="screen-setup" class="screen">
+      <div class="setup-container">
+        <div class="setup-header">
+          <button class="btn btn-ghost btn-back" id="btn-setup-back">← Back to Login</button>
+          <h2>Admin Setup</h2>
+          <p>Configure users for the invoice workflow.</p>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Users Panel -->
+          <div class="setup-card">
+            <div class="setup-card-header">
+              <h3>👤 Users</h3>
+              <button class="btn btn-sm btn-primary" id="btn-add-user">+ Add User</button>
+            </div>
+            <div id="users-list" class="setup-list"></div>
+            <form id="form-add-user" class="inline-form hidden">
+              <input type="text" id="new-user-name" placeholder="Full Name" />
+              <select id="new-user-role">
+                <option value="manager">Manager</option>
+                <option value="tsh">TSH (Territory Sales Head)</option>
+                <option value="cnf">CNF (Clearing & Forwarding)</option>
+              </select>
+              <input type="text" id="new-user-pin" placeholder="PIN (4–6 digits)" maxlength="6" />
+              <div class="inline-form-actions">
+                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btn-cancel-user">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Workflow Info -->
+          <div class="setup-card">
+            <div class="setup-card-header">
+              <h3>🔗 Invoice Workflow</h3>
+            </div>
+            <p class="setup-hint">Fixed workflow for all invoices:</p>
+            <div class="workflow-diagram">
+              <div class="wf-step">
+                <div class="wf-icon vendor-icon">🏭</div>
+                <div class="wf-label">Vendor</div>
+                <div class="wf-sub">Sends physical invoice</div>
+              </div>
+              <div class="wf-arrow">→</div>
+              <div class="wf-step">
+                <div class="wf-icon tsh-icon">👤</div>
+                <div class="wf-label">TSH</div>
+                <div class="wf-sub">Receives &amp; sends to CNF</div>
+              </div>
+              <div class="wf-arrow">→</div>
+              <div class="wf-step">
+                <div class="wf-icon cnf-icon">🖨️</div>
+                <div class="wf-label">CNF</div>
+                <div class="wf-sub">Digitizes invoice</div>
+              </div>
+              <div class="wf-arrow">→</div>
+              <div class="wf-step">
+                <div class="wf-icon tsh-icon">👤</div>
+                <div class="wf-label">TSH</div>
+                <div class="wf-sub">Sends digital to Manager</div>
+              </div>
+              <div class="wf-arrow">→</div>
+              <div class="wf-step">
+                <div class="wf-icon mgr-icon">🏢</div>
+                <div class="wf-label">Manager</div>
+                <div class="wf-sub">Reviews &amp; tracks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-setup-done" id="btn-setup-done">Save &amp; Go to Login</button>
+      </div>
+    </div>
+
+    <!-- ==================== MANAGER DASHBOARD ==================== -->
+    <div id="screen-manager" class="screen">
+      <nav class="topnav">
+        <div class="topnav-left">
+          <div class="brand-icon small">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#grad2)"/>
+              <defs><linearGradient id="grad2" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>
+              <path d="M9 8h14M9 13h10M9 18h12M9 23h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="topnav-title">Invoice Tracker</span>
+          <span class="role-pill role-manager">Manager</span>
+        </div>
+        <div class="topnav-right">
+          <span id="manager-welcome" class="welcome-text"></span>
+          <button class="btn btn-ghost btn-sm" id="btn-manager-logout">Sign Out</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-container">
+        <!-- Stats Row -->
+        <div class="stats-row" id="manager-stats"></div>
+
+        <!-- Controls -->
+        <div class="dashboard-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="search-inv" placeholder="Search by invoice number or vendor…" />
+          </div>
+          <div class="filter-group">
+            <select id="filter-status">
+              <option value="">All Statuses</option>
+              <option value="active">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="stalled">Stalled</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btn-new-inv">+ Register Invoice</button>
+          </div>
+        </div>
+
+        <!-- Invoice List -->
+        <div class="inv-list" id="inv-list"></div>
+        <div id="inv-empty" class="empty-state hidden">
+          <div class="empty-icon">🧾</div>
+          <h3>No Invoices registered yet</h3>
+          <p>Click "Register Invoice" to add a new invoice for tracking.</p>
+          <button class="btn btn-primary" id="btn-new-inv-empty">+ Register First Invoice</button>
+        </div>
+      </div>
+
+      <!-- Register Invoice Modal -->
+      <div id="modal-register-inv" class="modal-overlay hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>Register New Invoice</h3>
+            <button class="modal-close" id="btn-close-register">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Invoice Number *</label>
+                <input type="text" id="rinv-number" placeholder="e.g. INV-2024-00145" />
+              </div>
+              <div class="form-group">
+                <label>Vendor / Supplier *</label>
+                <input type="text" id="rinv-vendor" placeholder="Vendor name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="rinv-amount" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label>Invoice Date</label>
+                <input type="date" id="rinv-date" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description / Notes</label>
+              <textarea id="rinv-notes" placeholder="Brief description of the invoice…" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" id="btn-cancel-register">Cancel</button>
+            <button class="btn btn-primary" id="btn-save-register">Register Invoice</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invoice Detail Modal (Manager View) -->
+      <div id="modal-inv-detail" class="modal-overlay hidden">
+        <div class="modal modal-lg">
+          <div class="modal-header">
+            <div>
+              <h3 id="detail-inv-number">Invoice Detail</h3>
+              <span id="detail-inv-vendor" class="modal-subtitle"></span>
+            </div>
+            <button class="modal-close" id="btn-close-detail">✕</button>
+          </div>
+          <div class="modal-body">
+            <div id="detail-meta" class="detail-meta-row"></div>
+            <!-- Workflow Tracker -->
+            <div class="tracker-section">
+              <h4>Invoice Journey</h4>
+              <div id="inv-tracker" class="inv-tracker"></div>
+            </div>
+            <!-- History log -->
+            <div class="history-section">
+              <h4>Activity Log</h4>
+              <div id="inv-history" class="inv-history"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TSH DASHBOARD ==================== -->
+    <div id="screen-tsh" class="screen">
+      <nav class="topnav">
+        <div class="topnav-left">
+          <div class="brand-icon small">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#grad3)"/>
+              <defs><linearGradient id="grad3" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>
+              <path d="M9 8h14M9 13h10M9 18h12M9 23h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="topnav-title">Invoice Tracker</span>
+          <span class="role-pill role-tsh">TSH</span>
+        </div>
+        <div class="topnav-right">
+          <span id="tsh-welcome" class="welcome-text"></span>
+          <button class="btn btn-ghost btn-sm" id="btn-tsh-logout">Sign Out</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-container">
+        <div class="worker-header">
+          <h2>TSH — Invoice Actions</h2>
+          <p class="text-muted">Mark invoices as sent to CNF or received back from CNF</p>
+        </div>
+
+        <div class="worker-tabs">
+          <button class="tab-btn active" data-tab="tsh-action-needed" id="tab-tsh-action">⚡ Action Needed</button>
+          <button class="tab-btn" data-tab="tsh-sent-to-cnf" id="tab-tsh-sent">📤 Sent to CNF</button>
+          <button class="tab-btn" data-tab="tsh-sent-to-manager" id="tab-tsh-done">✅ Sent to Manager</button>
+          <button class="tab-btn" data-tab="tsh-all" id="tab-tsh-all">📋 All</button>
+        </div>
+
+        <div id="tsh-inv-list" class="inv-list"></div>
+        <div id="tsh-empty" class="empty-state hidden">
+          <div class="empty-icon">📬</div>
+          <h3>Nothing here</h3>
+          <p>No invoices require your action right now.</p>
+        </div>
+      </div>
+
+      <!-- TSH Action Modal -->
+      <div id="modal-tsh-action" class="modal-overlay hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 id="tsh-modal-title">Invoice Action</h3>
+            <button class="modal-close" id="btn-close-tsh-modal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div id="tsh-modal-inv-info" class="confirm-po-info"></div>
+            <div class="action-buttons-grid" id="tsh-action-buttons"></div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label>Remark (optional)</label>
+              <textarea id="tsh-remark" placeholder="Add a note…" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CNF DASHBOARD ==================== -->
+    <div id="screen-cnf" class="screen">
+      <nav class="topnav">
+        <div class="topnav-left">
+          <div class="brand-icon small">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#grad4)"/>
+              <defs><linearGradient id="grad4" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EF4444"/></linearGradient></defs>
+              <path d="M9 8h14M9 13h10M9 18h12M9 23h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="topnav-title">Invoice Tracker</span>
+          <span class="role-pill role-cnf">CNF</span>
+        </div>
+        <div class="topnav-right">
+          <span id="cnf-welcome" class="welcome-text"></span>
+          <button class="btn btn-ghost btn-sm" id="btn-cnf-logout">Sign Out</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-container">
+        <div class="worker-header">
+          <h2>CNF — Digitization Queue</h2>
+          <p class="text-muted">Receive physical invoices from TSH, digitize them, and send back</p>
+        </div>
+
+        <div class="worker-tabs">
+          <button class="tab-btn active" data-tab="cnf-action-needed" id="tab-cnf-action">⚡ Action Needed</button>
+          <button class="tab-btn" data-tab="cnf-received" id="tab-cnf-received">📥 Received</button>
+          <button class="tab-btn" data-tab="cnf-sent-back" id="tab-cnf-done">✅ Sent Back</button>
+          <button class="tab-btn" data-tab="cnf-all" id="tab-cnf-all">📋 All</button>
+        </div>
+
+        <div id="cnf-inv-list" class="inv-list"></div>
+        <div id="cnf-empty" class="empty-state hidden">
+          <div class="empty-icon">🖨️</div>
+          <h3>Nothing here</h3>
+          <p>No invoices require your action right now.</p>
+        </div>
+      </div>
+
+      <!-- CNF Action Modal -->
+      <div id="modal-cnf-action" class="modal-overlay hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 id="cnf-modal-title">Invoice Action</h3>
+            <button class="modal-close" id="btn-close-cnf-modal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div id="cnf-modal-inv-info" class="confirm-po-info"></div>
+            <div class="action-buttons-grid" id="cnf-action-buttons"></div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label>Remark (optional)</label>
+              <textarea id="cnf-remark" placeholder="Add a note…" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
